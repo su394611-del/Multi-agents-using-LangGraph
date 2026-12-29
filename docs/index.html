@@ -32,6 +32,7 @@
 <meta property="og:site_name" content="Sudhanshu Shukla's AI Lab">
 <!-- ailab:head:start --><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p16"><script src="/assets/ailab-chrome.js?v=20261223-p16" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
 <link rel="stylesheet" href="page-details.css">
+<link rel="stylesheet" href="/assets/diagrams/diagrams.css?v=20261230-1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +53,89 @@
 <article class="feature"><div class="feature-icon" aria-hidden="true">⇥</div><h3>Documentation output</h3><p>Export Mermaid graph sources and example results as JSON.</p></article>
 <article class="feature"><div class="feature-icon" aria-hidden="true">▣</div><h3>Notebook companion</h3><p>Run a companion Jupyter notebook alongside the CLI implementation.</p></article>
 <article class="feature"><div class="feature-icon" aria-hidden="true">&gt;_</div><h3>Windows friendly</h3><p>Install using a Python virtual environment; optional launcher available.</p></article></div></div></section>
-<section id="architecture" class="section"><div class="container"><div class="section-heading"><p class="kicker">HIGH-LEVEL DESIGN</p><h2 class="section-title">State flows through the graph.</h2><p class="section-subtitle">LangGraph compiles nodes and edges into executable workflows. The implementation demonstrates branch selection, state updates, message reduction, and nested graph composition.</p></div><div class="architecture-layout"><div class="arch-shell"><div class="arch-title">Request → decision → state update</div><div class="flow-row"><div class="flow-box">START<small>initial input</small></div><span class="flow-arr" aria-hidden="true">→</span><div class="flow-box">StateGraph<small>nodes + edges</small></div><span class="flow-arr" aria-hidden="true">→</span><div class="flow-box">Router<small>conditional branch</small></div></div><div class="branch-panel"><b>Conditional execution</b><p>Different handlers can run based on the state returned by an earlier node. The project's numerical routing example selects multiplication or subtraction.</p></div><div class="branch-list"><div><strong data-presentation="color-82e7e1">State schema</strong><br>TypedDict / Pydantic</div><div><strong data-presentation="color-c3aaf9">Update strategy</strong><br>Overwrite / reducer</div><div><strong data-presentation="color-82e7e1">Conversation</strong><br>add_messages / MessagesState</div><div><strong data-presentation="color-c3aaf9">Composition</strong><br>Parent graph / subgraph</div></div></div><div class="arch-detail"><div class="arch-info"><b>01 / State contracts</b><p>Input, internal, private, and output schemas make data flow explicit. Nodes return partial dictionaries instead of mutating the input state.</p></div><div class="arch-info"><b>02 / Reducers and message history</b><p>Examples contrast overwriting a value with additive accumulation, unique-list merging, and message-ID-aware updates using <code>add_messages</code>.</p></div><div class="arch-info"><b>03 / HR ↔ IT subgraphs</b><p>Two compositional patterns illustrate calling an IT graph inside an HR node or attaching a compiled IT graph directly when the schemas match. These are workflow examples, not independent deployed agents.</p></div></div></div></div></section>
+<section id="architecture" class="section"><div class="container"><div class="section-heading"><p class="kicker">HIGH-LEVEL DESIGN</p><h2 class="section-title">State flows through the graph.</h2><p class="section-subtitle">LangGraph compiles nodes and edges into executable workflows. The implementation demonstrates branch selection, state updates, message reduction, and nested graph composition.</p></div><div class="architecture-layout"><div class="arch-shell"><div class="arch-title">Request → decision → state update</div><div class="flow-row"><div class="flow-box">START<small>initial input</small></div><span class="flow-arr" aria-hidden="true">→</span><div class="flow-box">StateGraph<small>nodes + edges</small></div><span class="flow-arr" aria-hidden="true">→</span><div class="flow-box">Router<small>conditional branch</small></div></div><div class="branch-panel"><b>Conditional execution</b><p>Different handlers can run based on the state returned by an earlier node. The project's numerical routing example selects multiplication or subtraction.</p></div><div class="branch-list"><div><strong data-presentation="color-82e7e1">State schema</strong><br>TypedDict / Pydantic</div><div><strong data-presentation="color-c3aaf9">Update strategy</strong><br>Overwrite / reducer</div><div><strong data-presentation="color-82e7e1">Conversation</strong><br>add_messages / MessagesState</div><div><strong data-presentation="color-c3aaf9">Composition</strong><br>Parent graph / subgraph</div></div></div><div class="arch-detail"><div class="arch-info"><b>01 / State contracts</b><p>Input, internal, private, and output schemas make data flow explicit. Nodes return partial dictionaries instead of mutating the input state.</p></div><div class="arch-info"><b>02 / Reducers and message history</b><p>Examples contrast overwriting a value with additive accumulation, unique-list merging, and message-ID-aware updates using <code>add_messages</code>.</p></div><div class="arch-info"><b>03 / HR ↔ IT subgraphs</b><p>Two compositional patterns illustrate calling an IT graph inside an HR node or attaching a compiled IT graph directly when the schemas match. These are workflow examples, not independent deployed agents.</p></div></div></div>
+<!-- diagrams:start · from the project wiki, by su394611-del.github.io/tools/diagrams/build.py -->
+<div class="dia-set" v-pre>
+<h3 class="dia-heading">Interactive diagrams</h3>
+<p class="dia-lead">Zoom in, drag around, or select a box to see what it connects to. More in the <a href="https://github.com/su394611-del/Multi-agents-using-LangGraph/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>.</p>
+<div class="dia-tabs" role="tablist" aria-label="Diagrams" hidden><button type="button" role="tab" id="dia-tab-1" aria-controls="dia-panel-1">System</button><button type="button" role="tab" id="dia-tab-2" aria-controls="dia-panel-2">Conditional routing</button><button type="button" role="tab" id="dia-tab-3" aria-controls="dia-panel-3">HR and IT subgraph</button><button type="button" role="tab" id="dia-tab-4" aria-controls="dia-panel-4">Run sequence</button></div>
+<div class="dia-panel" id="dia-panel-1" role="tabpanel" aria-labelledby="dia-tab-1">
+<p class="dia-cap">How the command line and notebook reach the 18 example functions and LangGraph.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: System"><pre class="mermaid" data-label="System diagram" data-w="1425" data-h="881">
+flowchart TB
+    U[&quot;Learner / Developer&quot;] --&gt; CLI[&quot;Python CLI: argparse&quot;]
+    U --&gt; NB[&quot;Jupyter Notebook&quot;]
+    CLI --&gt; SELECT[&quot;Demo selection: --topic / --self-test&quot;]
+    NB --&gt; EX[&quot;Notebook exercise cells&quot;]
+    SELECT --&gt; EXAMPLES[&quot;18 independent example functions&quot;]
+    EX --&gt; EXAMPLES
+    subgraph LG[&quot;LangGraph orchestration&quot;]
+      BUILDER[&quot;StateGraph builder&quot;] --&gt; ROUTE[&quot;Nodes, edges and conditional routers&quot;]
+      ROUTE --&gt; RUNTIME[&quot;Compiled graph: invoke&quot;]
+      RUNTIME &lt;--&gt; STATE[&quot;Typed state / reducers / messages&quot;]
+      RUNTIME --&gt; SUB[&quot;Optional nested HR / IT subgraphs&quot;]
+    end
+    EXAMPLES --&gt; BUILDER
+    EXAMPLES --&gt; MSG[&quot;add_messages helper (no graph)&quot;]
+    EXAMPLES -. &quot;2 opt-in topics&quot; .-&gt; LLM[&quot;ChatOpenAI / hosted OpenAI API&quot;]
+    RUNTIME --&gt; OUTPUT[&quot;Printed JSON / optional results.json&quot;]
+    BUILDER --&gt; MMD[&quot;Optional per-graph Mermaid .mmd export&quot;]
+</pre></div>
+</div>
+<div class="dia-panel" id="dia-panel-2" role="tabpanel" aria-labelledby="dia-tab-2">
+<p class="dia-cap">The numerical example: one node adds 10, then a router picks multiply or subtract.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Conditional routing"><pre class="mermaid" data-label="Conditional routing diagram" data-w="568" data-h="570">
+flowchart TD
+ START([START]) --&gt; ADD[&quot;Add_Node: input + 10&quot;]
+ ADD --&gt; ROUTER{&quot;number &gt; 50?&quot;}
+ ROUTER --&gt;|Yes: multiply| MUL[&quot;Multiply_Node: number * 2&quot;]
+ ROUTER --&gt;|No: subtract| SUB[&quot;Subtract_Node: number - 5&quot;]
+ MUL --&gt; END([END])
+ SUB --&gt; END
+</pre></div>
+</div>
+<div class="dia-panel" id="dia-panel-3" role="tabpanel" aria-labelledby="dia-tab-3">
+<p class="dia-cap">An HR graph calls a separate IT graph and maps the state between them.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: HR and IT subgraph"><pre class="mermaid" data-label="HR and IT subgraph diagram" data-w="336" data-h="1026">
+flowchart TD
+ S([START: HRState]) --&gt; WELCOME[&quot;HR_Welcome_Node&quot;]
+ WELCOME --&gt; WRAP[&quot;IT_Wrapper_Node: call_it_department&quot;]
+ subgraph IT[&quot;IT subgraph: ITState&quot;]
+  IS([START]) --&gt; EMAIL[&quot;Create_Email_Node&quot;] --&gt; LAP[&quot;Assign_Laptop_Node&quot;] --&gt; IE([END])
+ end
+ WRAP --&gt; MAP[&quot;Map employee_name -&gt; new_hire_name; invoke IT&quot;]
+ MAP --&gt; IS
+ IE --&gt; NOTES[&quot;Map assets -&gt; HR hr_status&quot;]
+ NOTES --&gt; E([END: HRState])
+</pre></div>
+</div>
+<div class="dia-panel" id="dia-panel-4" role="tabpanel" aria-labelledby="dia-tab-4">
+<p class="dia-cap">What happens when you run the offline examples from the command line.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Run sequence"><pre class="mermaid" data-label="Run sequence diagram" data-w="1532" data-h="756">
+sequenceDiagram
+  participant User
+  participant Main as main(argv)
+  participant Registry as EXAMPLES registry
+  participant Example as example_*()
+  participant Builder as StateGraph
+  participant Runtime as CompiledGraph
+  User-&gt;&gt;Main: --self-test / --topic
+  Main-&gt;&gt;Registry: select demo functions
+  loop selected offline topics
+    Main-&gt;&gt;Example: call(export_dir)
+    Example-&gt;&gt;Builder: add_node / add_edge / compile
+    Builder--&gt;&gt;Example: compiled graph
+    Example-&gt;&gt;Runtime: invoke(initial_state)
+    Runtime--&gt;&gt;Example: updated state
+    Example--&gt;&gt;Main: result dictionary
+  end
+  Main-&gt;&gt;Main: self_test(results) if requested
+  Main--&gt;&gt;User: console JSON / optional result file
+</pre></div>
+</div>
+</div>
+<!-- diagrams:end -->
+</div></section>
 <section class="section section-alt" id="examples"><div class="container"><div class="section-heading"><p class="kicker">EXAMPLE DIRECTORY</p><h2 class="section-title">18 practical LangGraph lessons.</h2><p class="section-subtitle">Browse by topic. Sixteen examples are deterministic and API-free; two illustrate optional hosted model integration. All eighteen are present in the repository's Python CLI.</p></div><div class="lesson-controls"><div class="filter-bar" role="group" aria-label="Filter examples"><button type="button" class="filter-button" data-filter="All" aria-pressed="true">All</button><button type="button" class="filter-button" data-filter="State" aria-pressed="false">State</button><button type="button" class="filter-button" data-filter="Reducers" aria-pressed="false">Reducers</button><button type="button" class="filter-button" data-filter="Messaging" aria-pressed="false">Messages</button><button type="button" class="filter-button" data-filter="Subgraphs" aria-pressed="false">Subgraphs</button><button type="button" class="filter-button" data-filter="Optional API" aria-pressed="false">OpenAI</button></div><label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Search LangGraph examples</span><input id="exampleSearch" type="search" placeholder="Search examples…" autocomplete="off" aria-label="Search examples"></label></div><div class="results-row"><span id="resultCount" role="status" aria-live="polite">Showing all 18 examples</span><span>Use <code>--topic</code> to run individually</span></div><div class="lesson-grid" id="lessonGrid"><article class="lesson" data-topic="greeting" data-group="Foundations">
   <div class="lesson-top"><span class="lesson-index">01 / 18</span><span class="lesson-category">Foundations</span></div>
   <h3>A first graph</h3><p>Build a single greeting node, connect START and END, compile and invoke the graph.</p>
@@ -170,5 +253,7 @@ py -3.12 -m venv .venv-langgraph
 <script src="page-behavior.js"></script>
 <script src="contact-frame.js"></script>
 
+<script defer src="/assets/diagrams/view.js?v=20261230-1"></script>
+<script defer src="/assets/diagrams/diagrams.js?v=20261230-1"></script>
 </body>
 </html>
